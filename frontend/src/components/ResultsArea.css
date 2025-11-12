@@ -1,0 +1,213 @@
+.results-area {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+section {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2d3748;
+  padding: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  margin: 0;
+}
+
+/* Answer Section */
+.answer-content {
+  padding: 1.5rem;
+}
+
+.question {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #3182ce;
+  margin-bottom: 1rem;
+}
+
+.answer {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #4a5568;
+}
+
+/* Citations Section */
+.citations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.citation-item {
+  border-left: 3px solid #3182ce;
+  padding-left: 1rem;
+  background: #f7fafc;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+.citation-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.citation-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: #3182ce;
+  color: white;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.citation-source {
+  font-weight: 600;
+  color: #2d3748;
+  flex: 1;
+}
+
+.citation-link-icon {
+  color: #718096;
+}
+
+.citation-content {
+  font-size: 0.875rem;
+  color: #4a5568;
+  line-height: 1.5;
+}
+
+/* Code Snippets Section */
+.code-tabs {
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-buttons {
+  display: flex;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f7fafc;
+  padding: 0 1rem;
+}
+
+.tab-button {
+  padding: 1rem 1.5rem;
+  border: none;
+  background: transparent;
+  color: #718096;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.tab-button:hover {
+  color: #3182ce;
+}
+
+.tab-button.active {
+  color: #3182ce;
+  border-bottom-color: #3182ce;
+}
+
+.tab-content {
+  position: relative;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: #1e1e1e;
+  border-bottom: 1px solid #2d2d2d;
+}
+
+.code-language {
+  color: #9cdcfe;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.copy-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #3182ce;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.copy-button:hover {
+  background: #2c5282;
+}
+
+.code-container {
+  max-height: 500px;
+  overflow: auto;
+}
+
+/* Scrollbar for code container */
+.code-container::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.code-container::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+.code-container::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 5px;
+}
+
+.code-container::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+@media (max-width: 768px) {
+  .tab-buttons {
+    overflow-x: auto;
+  }
+
+  .tab-button {
+    white-space: nowrap;
+  }
+
+  .code-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .copy-button {
+    align-self: flex-end;
+  }
+}
