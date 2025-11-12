@@ -1,0 +1,261 @@
+openapi: 3.0.0
+info:
+  title: Invoice Management API
+  version: 1.0.0
+  description: A simple API for creating and managing invoices
+
+servers:
+  - url: https://api.example.com/v1
+    description: Production server
+
+paths:
+  /invoices:
+    post:
+      summary: Create a new invoice
+      description: Creates a new invoice with the provided details. Returns the created invoice with a unique ID.
+      operationId: createInvoice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - customer_id
+                - items
+              properties:
+                customer_id:
+                  type: string
+                  description: The unique identifier of the customer
+                  example: "cust_12345"
+                items:
+                  type: array
+                  description: List of items to include in the invoice
+                  items:
+                    type: object
+                    required:
+                      - description
+                      - quantity
+                      - unit_price
+                    properties:
+                      description:
+                        type: string
+                        example: "Professional Services"
+                      quantity:
+                        type: integer
+                        example: 10
+                      unit_price:
+                        type: number
+                        format: float
+                        example: 150.00
+                due_date:
+                  type: string
+                  format: date
+                  description: Invoice due date in YYYY-MM-DD format
+                  example: "2025-12-31"
+                notes:
+                  type: string
+                  description: Additional notes for the invoice
+                  example: "Payment terms: Net 30"
+      responses:
+        '201':
+          description: Invoice created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+        '400':
+          description: Invalid request data
+        '401':
+          description: Unauthorized - API key missing or invalid
+
+    get:
+      summary: List all invoices
+      description: Retrieves a paginated list of all invoices
+      operationId: listInvoices
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: Number of invoices per page
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+        - name: status
+          in: query
+          description: Filter by invoice status
+          schema:
+            type: string
+            enum: [draft, sent, paid, overdue]
+      responses:
+        '200':
+          description: List of invoices
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Invoice'
+                  pagination:
+                    type: object
+                    properties:
+                      page:
+                        type: integer
+                      total_pages:
+                        type: integer
+                      total_items:
+                        type: integer
+
+  /invoices/{invoice_id}:
+    get:
+      summary: Get an invoice by ID
+      description: Retrieves a single invoice by its unique identifier
+      operationId: getInvoice
+      parameters:
+        - name: invoice_id
+          in: path
+          required: true
+          description: The unique identifier of the invoice
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Invoice details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+        '404':
+          description: Invoice not found
+
+    patch:
+      summary: Update an invoice
+      description: Updates an existing invoice with new information
+      operationId: updateInvoice
+      parameters:
+        - name: invoice_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [draft, sent, paid, overdue, cancelled]
+                notes:
+                  type: string
+      responses:
+        '200':
+          description: Invoice updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+
+    delete:
+      summary: Delete an invoice
+      description: Permanently deletes an invoice
+      operationId: deleteInvoice
+      parameters:
+        - name: invoice_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Invoice deleted successfully
+        '404':
+          description: Invoice not found
+
+  /invoices/{invoice_id}/send:
+    post:
+      summary: Send an invoice
+      description: Sends an invoice to the customer via email
+      operationId: sendInvoice
+      parameters:
+        - name: invoice_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                  description: Email address to send the invoice to
+      responses:
+        '200':
+          description: Invoice sent successfully
+
+components:
+  schemas:
+    Invoice:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "inv_abc123"
+        customer_id:
+          type: string
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              description:
+                type: string
+              quantity:
+                type: integer
+              unit_price:
+                type: number
+              total:
+                type: number
+        subtotal:
+          type: number
+        tax:
+          type: number
+        total:
+          type: number
+        status:
+          type: string
+          enum: [draft, sent, paid, overdue, cancelled]
+        due_date:
+          type: string
+          format: date
+        notes:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+
+security:
+  - ApiKeyAuth: []
